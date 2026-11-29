@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import PanelBlock from "./components/PanelBlock.jsx";
+import ChromaticEnclosures from "./components/ChromaticEnclosures.jsx";
 import NearChordsPanel from "./components/near-chords/NearChordsPanel.jsx";
 import KeyProgressionAnalyzer from "./components/near-chords/KeyProgressionAnalyzer.jsx";
 import ChordsPanel, { CopyVoicingButton } from "./components/chords/ChordsPanel.jsx";
@@ -5134,7 +5135,7 @@ export default function FretboardScalesPage() {
     return (
       <div className={paneClassName}>
         {showMobileTonalContext ? renderMobileTonalContextCard() : null}
-        {boardVisibility.scale ? <Fretboard title="Escala" subtitle={SCALE_INFO_TEXT} mode="scale" testId="fretboard-scale" /> : null}
+        {boardVisibility.scale ? <><Fretboard title="Escala" subtitle={SCALE_INFO_TEXT} mode="scale" testId="fretboard-scale" /><ChromaticEnclosures /></> : null}
         {boardVisibility.scaleCompare ? <ScaleCompareBoard /> : null}
         {boardVisibility.route ? (
           <PanelBlock
